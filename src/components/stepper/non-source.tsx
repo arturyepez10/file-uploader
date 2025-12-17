@@ -6,7 +6,7 @@ interface NonPhoneSourcesProps {
   loadFiles: (files: FileList | null) => void;
 }
 
-export const NonPhoneSources = ({ previousStep, loadFiles }: NonPhoneSourcesProps) => {
+export const NonPhoneSourcesStep = ({ previousStep, loadFiles }: NonPhoneSourcesProps) => {
 
   return (
     <div className="flex flex-col justify-between">
