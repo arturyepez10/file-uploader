@@ -6,6 +6,7 @@
 
   --action-color: #6938EF;
   --action-hover-color: #7F56D9;
+  --action-color-background: #EDE9FE;
 }
 
 @layer base {
@@ -17,6 +18,12 @@
     &:is([disabled]) {
       cursor: not-allowed;
     }
+  }
+
+  /* Some custom styling for some elements */
+  h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
   }
 }
 
