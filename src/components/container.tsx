@@ -6,7 +6,7 @@ export const Container = ({
   children: React.ReactNode;
 }>) => (
   <div
-    className="bg-white shadow-xl rounded-xl p-2"
+    className="bg-white shadow-xl rounded-xl px-4 pb-8 w-175"
   >
     {children}
   </div>

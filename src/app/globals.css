@@ -7,6 +7,9 @@
   --action-color: #6938EF;
   --action-hover-color: #7F56D9;
   --action-color-background: #EDE9FE;
+
+  --button-border: #E2E8F0;
+  --button-border-hover: #CBD5E1;
 }
 
 @layer base {
@@ -24,6 +27,10 @@
   h2 {
     font-size: 1.25rem;
     font-weight: 600;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
   }
 }
 

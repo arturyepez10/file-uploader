@@ -24,7 +24,7 @@ export const TitleHeader = ({ state }: TitleHeaderProps) => {
   }
 
   return (
-    <div className="px-4 py-8 bg-[url(/pattern-background.svg)] bg-no-repeat bg-top-left">
+    <div className="py-8 bg-[url(/pattern-background.png)] bg-no-repeat bg-size-[70%] bg-top-left">
       <div className={`w-fit ${states[state].bgColor} rounded-md py-2 px-4 mb-4`}>
         <span
           className={`text-bold ${states[state].textColor}`}
