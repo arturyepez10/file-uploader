@@ -1,4 +1,5 @@
 import { IconButton } from "../icon-button"
+import { UploadButton } from "../upload-button";
 
 interface InitialStepProps {
   nextStep: () => void;
@@ -34,7 +35,7 @@ export const InitialStep = ({ nextStep }: InitialStepProps) => {
       </div>
       
       <div className="pt-8 w-full">
-        {/* TODO: add button to upload files */}
+        <UploadButton />
       </div>
     </div>
   )
