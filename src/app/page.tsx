@@ -7,6 +7,7 @@ import { Container } from "../components/container";
 import { TitleHeader } from "../components/stepper/title";
 import { StepperState } from "../utils";
 import { InitialStep } from "../components/stepper/initial";
+import { NonPhoneSources } from "../components/stepper/non-source";
 
 export const MainContent = () => {
   const [currentStep, setCurrentStep] = useState<StepperState>(StepperState.INITIAL);
@@ -20,7 +21,7 @@ export const MainContent = () => {
       case StepperState.INITIAL:
         return <InitialStep nextStep={() => changeStep(StepperState.NON_PHONE_SOURCE)} />;
       case StepperState.NON_PHONE_SOURCE:
-        return <div>Hello non-phone-source step</div>;
+        return <NonPhoneSources nextStep={() => changeStep(StepperState.UPLOAD_FILES)} previousStep={() => changeStep(StepperState.INITIAL)} />;
       case StepperState.UPLOAD_FILES:
         return <div>Hello upload-files step</div>;
       case StepperState.LOADING:

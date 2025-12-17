@@ -26,26 +26,29 @@ export const IconButton = ({
       className: "w-25 h-30"
     },
     "facebook": {
-      src: "/icons/facebook.svg",
+      src: "/icons/facebook.png",
       alt: "Facebook icon",
-      className: "w-8 h-8",
+      className: "w-25 h-27",
     },
     "instagram": {
-      src: "/icons/instagram.svg",
+      src: "/icons/instagram.png",
       alt: "Instagram icon",
-      className: "w-8 h-8",
+      className: "w-25 h-30",
     },
     "threads": {
-      src: "/icons/threads.svg",
+      src: "/icons/threads.png",
       alt: "Threads icon",
-      className: "w-8 h-8",
+      className: "w-25 h-27",
     },
   }
+
+  const isPhone = icon === "iphone" || icon === "android";
+  const isInstagram = icon === "instagram";
 
   return (
     <div className="max-w-sm border border-(--button-border) hover:bg-(--button-border) transition duration-150 rounded-xl shadow-xs">
       <button
-        className="w-fit flex flex-col items-center justify-center py-6 px-20"
+        className={`w-fit flex flex-col items-center justify-center ${!isPhone ? "py-6 px-10" : "py-6 px-20"}`}
         onClick={onClick}
       >
         <div className="mb-2">
@@ -56,7 +59,7 @@ export const IconButton = ({
           />
         </div>
 
-        <div className="text-center pt-6">
+        <div className={`text-center ${isInstagram ? "pt-3" : "pt-6"}`}>
           <p className="text-gray-700 font-medium">{title}</p>
           {subtitle ? (
             <span className="text-gray-600 text-sm">{subtitle}</span>

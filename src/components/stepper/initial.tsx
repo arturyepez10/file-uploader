@@ -7,7 +7,7 @@ interface InitialStepProps {
 export const InitialStep = ({ nextStep }: InitialStepProps) => {
 
   return (
-    <div className="flex flex-col items-center justify-center">
+    <div className="flex flex-col justify-between">
       <div className="flex space-x-8 justify-between">
         <IconButton 
           icon="iphone"
