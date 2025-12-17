@@ -1,11 +1,12 @@
 import { IconButton } from "../icon-button"
+import { UploadButton } from "../upload-button";
 
 interface NonPhoneSourcesProps {
-  nextStep: () => void;
   previousStep: () => void;
+  loadFiles: (files: FileList | null) => void;
 }
 
-export const NonPhoneSources = ({ nextStep, previousStep }: NonPhoneSourcesProps) => {
+export const NonPhoneSources = ({ previousStep, loadFiles }: NonPhoneSourcesProps) => {
 
   return (
     <div className="flex flex-col justify-between">
@@ -27,7 +28,7 @@ export const NonPhoneSources = ({ nextStep, previousStep }: NonPhoneSourcesProps
         />
       </div>
       <div className="pt-8 w-full">
-        {/* UPLOAD FILES BUTTON */}
+        <UploadButton expanded loadFiles={loadFiles} />
       </div>
       
       <div className="pt-8 w-full">

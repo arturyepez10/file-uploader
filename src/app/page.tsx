@@ -11,17 +11,32 @@ import { NonPhoneSources } from "../components/stepper/non-source";
 
 export const MainContent = () => {
   const [currentStep, setCurrentStep] = useState<StepperState>(StepperState.INITIAL);
+  const [files, setFiles] = useState<FileList | null>(null);
 
   const changeStep = (step: StepperState) => {
     setCurrentStep(step);
   };
 
+  const loadFiles = (selectedFiles: FileList | null) => {
+    setFiles(selectedFiles);
+  };
+
   const renderStepContent = () => {
     switch (currentStep) {
       case StepperState.INITIAL:
-        return <InitialStep nextStep={() => changeStep(StepperState.NON_PHONE_SOURCE)} />;
+        return (
+          <InitialStep 
+            nextStep={() => changeStep(StepperState.NON_PHONE_SOURCE)}
+            loadFiles={loadFiles}
+          />
+        );
       case StepperState.NON_PHONE_SOURCE:
-        return <NonPhoneSources nextStep={() => changeStep(StepperState.UPLOAD_FILES)} previousStep={() => changeStep(StepperState.INITIAL)} />;
+        return (
+          <NonPhoneSources
+            previousStep={() => changeStep(StepperState.INITIAL)} 
+            loadFiles={loadFiles}
+          />
+        );
       case StepperState.UPLOAD_FILES:
         return <div>Hello upload-files step</div>;
       case StepperState.LOADING:

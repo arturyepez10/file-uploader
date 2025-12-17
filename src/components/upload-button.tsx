@@ -2,18 +2,20 @@ import { useRef, ChangeEvent } from 'react';
 
 interface UploadButtonProps {
   expanded?: boolean;
+  loadFiles?: (files: FileList | null) => void;
 }
 
 export const UploadButton = ({
   expanded = false,
+  loadFiles,
 }: UploadButtonProps) => {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleFileChange = (event: ChangeEvent<HTMLInputElement>) => {
     const files = event.target.files;
     if (files && files.length > 0) {
-      console.log('Selected file:', files[0].name);
-      // You can handle the file upload logic here
+      console.log('Selected files:', files);
+      if (loadFiles) loadFiles(files);
     }
   };
 
@@ -28,6 +30,7 @@ export const UploadButton = ({
     >
       <input
         type="file"
+        multiple
         className="hidden"
         ref={fileInputRef}
         onChange={handleFileChange}

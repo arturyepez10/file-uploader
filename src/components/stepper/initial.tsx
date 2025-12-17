@@ -3,9 +3,10 @@ import { UploadButton } from "../upload-button";
 
 interface InitialStepProps {
   nextStep: () => void;
+  loadFiles: (files: FileList | null) => void;
 }
 
-export const InitialStep = ({ nextStep }: InitialStepProps) => {
+export const InitialStep = ({ nextStep, loadFiles }: InitialStepProps) => {
 
   return (
     <div className="flex flex-col justify-between">
@@ -35,7 +36,7 @@ export const InitialStep = ({ nextStep }: InitialStepProps) => {
       </div>
       
       <div className="pt-8 w-full">
-        <UploadButton />
+        <UploadButton loadFiles={loadFiles} />
       </div>
     </div>
   )
