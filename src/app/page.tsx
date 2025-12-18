@@ -42,7 +42,26 @@ export const MainContent = () => {
     fileArray.forEach((file) => newFileList.items.add(file));
 
     setFiles(newFileList.files);
-  }
+  };
+
+  const addFiles = (selectedFiles: FileList | null) => {
+    /*
+      Add more files to the existing FileList,
+      rebuilding the FileList since it's immutable.
+    */
+    if (!selectedFiles) return;
+    const newFileList = new DataTransfer();
+
+    // Add existing files
+    if (files) {
+      Array.from(files).forEach((file) => newFileList.items.add(file));
+    }
+
+    // Add new selected files
+    Array.from(selectedFiles).forEach((file) => newFileList.items.add(file));
+
+    setFiles(newFileList.files);
+  };
 
   const resetFlow = () => {
     setFiles(null);
@@ -75,6 +94,7 @@ export const MainContent = () => {
             previousStep={() => changeStep(StepperState.NON_PHONE_SOURCE, true)}
             files={files}
             deleteFile={deleteFile}
+            addFiles={addFiles}
           />
         );
       case StepperState.LOADING:
@@ -95,9 +115,25 @@ export const MainContent = () => {
     }
   };
 
+  const renderTitleState = () => {
+    switch (currentStep) {
+      case StepperState.NON_PHONE_SOURCE:
+      case StepperState.INITIAL:
+        return "starting";
+      case StepperState.UPLOAD_FILES:
+        return "uploading";
+      case StepperState.LOADING:
+        return "inProgress";
+      case StepperState.COMPLETED:
+        return "completed";
+      default:
+        return "starting";
+    }
+  }
+
   return (
     <Container>
-      <TitleHeader state="starting" />
+      <TitleHeader state={renderTitleState()} />
 
       {/* Stepper components and transition logic will go here */}
       <div className="my-2 mx-10">

@@ -6,17 +6,18 @@ interface FilesStepProps {
   previousStep: () => void;
   files: FileList | null;
   deleteFile: (index: number) => void;
+  addFiles: (files: FileList | null) => void;
 }
 
-export const FilesStep = ({ files, deleteFile, previousStep, nextStep }: FilesStepProps) => {
+export const FilesStep = ({ files, deleteFile, previousStep, nextStep, addFiles }: FilesStepProps) => {
 
   return (
     <div className="flex flex-col justify-between">
       {/* More files */}
-      <UploadButton title="Find Files to upload" />
+      <UploadButton title="Find Files to upload" loadFiles={addFiles} />
 
       {/* List of files pre-uploaded */}
-      <div className="pt-8 w-full overflow-y-scroll max-h-60">
+      <div className="mt-8 w-full overflow-y-scroll max-h-60">
         {files ? (
           Array.from(files).map((file, index) => (
             <div
