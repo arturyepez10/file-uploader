@@ -36,7 +36,7 @@ export const TitleHeader = ({ state }: TitleHeaderProps) => {
 
       <div>
         <h2 className="tracking-wide">Hearsay Extraction Assistant</h2>
-        <p className="text-[#475467]">Follow the instructions bellow to prepare for an extraction.</p>
+        <p className="text-(--subtitle)">Follow the instructions bellow to prepare for an extraction.</p>
       </div>
     </div>
   );

@@ -32,6 +32,7 @@ export const Loader = ({ nextStep }: LoaderProps) => {
           ></div>
         </div>
         <div className="flex space-x-3 items-center justify-center pt-2">
+          {/* Loading icon with animation */}
           <img src="/icons/loader.png" alt="Loader icon" className="animate-spin p-1 w-7 h-7" />
           <span className="font-medium">Uploading</span>
         </div>

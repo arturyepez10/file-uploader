@@ -10,6 +10,7 @@ import { InitialStep } from "../components/stepper/initial";
 import { NonPhoneSourcesStep } from "../components/stepper/non-source";
 import { FilesStep } from "../components/stepper/files";
 import { LoadingStep } from "../components/stepper/loading";
+import { CompletedStep } from "../components/stepper/completed";
 
 export const MainContent = () => {
   const [currentStep, setCurrentStep] = useState<StepperState>(StepperState.INITIAL);
@@ -44,6 +45,11 @@ export const MainContent = () => {
     setFiles(newFileList.files);
   }
 
+  const resetFlow = () => {
+    setFiles(null);
+    setCurrentStep(StepperState.INITIAL);
+  };
+
   const renderStepContent = () => {
     switch (currentStep) {
       case StepperState.INITIAL:
@@ -76,7 +82,12 @@ export const MainContent = () => {
           />
         );
       case StepperState.COMPLETED:
-        return <div>Hello completed step</div>;
+        return (
+          <CompletedStep
+            previousStep={() => changeStep(StepperState.UPLOAD_FILES)}
+            resetFlow={resetFlow}
+          />
+        );
       default:
         return null;
     }

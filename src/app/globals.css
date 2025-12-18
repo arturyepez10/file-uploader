@@ -10,6 +10,8 @@
 
   --button-border: #E2E8F0;
   --button-border-hover: #CBD5E1;
+
+  --subtitle: #475467;
 }
 
 @layer base {
