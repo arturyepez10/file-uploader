@@ -1,12 +1,14 @@
+import { Button } from "../button";
 import { UploadButton } from "../upload-button";
 
 interface FilesStepProps {
+  nextStep: () => void;
   previousStep: () => void;
   files: FileList | null;
   deleteFile: (index: number) => void;
 }
 
-export const FilesStep = ({ files, deleteFile, previousStep }: FilesStepProps) => {
+export const FilesStep = ({ files, deleteFile, previousStep, nextStep }: FilesStepProps) => {
 
   return (
     <div className="flex flex-col justify-between">
@@ -27,6 +29,14 @@ export const FilesStep = ({ files, deleteFile, previousStep }: FilesStepProps) =
             </div>
           ))
         ) : null}
+      </div>
+
+      <div className= "pt-8 w-full">
+        <Button 
+          label="Upload"
+          onClick={nextStep}
+          fullWidth
+        />
       </div>
 
       <div className="pt-8 w-full">

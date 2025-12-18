@@ -16,7 +16,6 @@ export const UploadButton = ({
   const handleFileChange = (event: ChangeEvent<HTMLInputElement>) => {
     const files = event.target.files;
     if (files && files.length > 0) {
-      console.log('Selected files:', files);
       if (loadFiles) loadFiles(files);
     }
   };

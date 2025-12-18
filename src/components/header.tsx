@@ -1,5 +1,7 @@
 "use client";
 
+import { Button } from "./button";
+
 export const Header = () => {
 
   return (
@@ -17,9 +19,10 @@ export const Header = () => {
         </div>
         
         <div className="flex">
-          <button className="bg-(--action-color) hover:bg-(--action-hover-color) transition duration-150 text-white font-bold py-2 px-4 border border-blue-700 rounded">
-            Exit Case
-          </button>
+          <Button 
+            label="Exit Case"
+            onClick={() => { console.log("Exit Case clicked") }}
+          />
         </div>
       </nav>
     </header>
