@@ -32,10 +32,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased h-screen`}
       >
         <Header />
-        <main className="flex min-h-screen items-center justify-center font-sans">
+        <main className="flex h-[85%] items-center justify-center font-sans">
           {children}
         </main>
         <Footer />

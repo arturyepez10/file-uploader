@@ -1,8 +1,8 @@
 
 export const Footer = () => {
   return (
-    <footer>
-      <div className="flex max-w-full items-center justify-between p-6 lg:px-8">
+    <footer className="h-[5%]">
+      <div className="flex max-w-full items-center justify-between px-6 lg:px-8">
         <div className="flex">
           <span>© 2023 Hearsay</span>
         </div>

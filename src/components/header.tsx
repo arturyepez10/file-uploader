@@ -5,7 +5,7 @@ import { Button } from "./button";
 export const Header = () => {
 
   return (
-    <header>
+    <header className="h-[10%]">
       <nav className="flex max-w-full items-center justify-between p-6 lg:px-8">
         <div className="flex">
           <a href="#" className="-m-1.5 p-1.5">
