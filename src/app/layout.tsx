@@ -16,12 +16,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Hearsay Extraction Assistant",
-  description: "Tool to extract chat date for legal purposes.",
-  // icons: {
-  //   icon: "/hearsay-logo.svg",
-  //   shortcut: "/hearsay-logo.ico",
-  //   apple: "/hearsay-logo.svg",
-  // }
+  description: "Tool to extract chat date for legal purposes."
 };
 
 export default function RootLayout({
