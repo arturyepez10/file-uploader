@@ -8,18 +8,40 @@ import { TitleHeader } from "../components/stepper/title";
 import { StepperState } from "../utils";
 import { InitialStep } from "../components/stepper/initial";
 import { NonPhoneSourcesStep } from "../components/stepper/non-source";
+import { FilesStep } from "../components/stepper/files";
 
 export const MainContent = () => {
   const [currentStep, setCurrentStep] = useState<StepperState>(StepperState.INITIAL);
   const [files, setFiles] = useState<FileList | null>(null);
 
-  const changeStep = (step: StepperState) => {
+  const changeStep = (step: StepperState, cleanFiles?: boolean) => {
     setCurrentStep(step);
+    
+    if (cleanFiles) {
+      setFiles(null);
+    }
   };
 
   const loadFiles = (selectedFiles: FileList | null) => {
     setFiles(selectedFiles);
+
+    // Move to the UPLOAD_FILES step after loading files
+    setCurrentStep(StepperState.UPLOAD_FILES);
   };
+
+  const deleteFile = (index: number) => {
+    /*
+      Delete files by index and then update the state,
+      rebuilding the FileList since it's immutable.
+    */
+    if (!files) return;
+    const fileArray = Array.from(files);
+    fileArray.splice(index, 1);
+    const newFileList = new DataTransfer();
+    fileArray.forEach((file) => newFileList.items.add(file));
+
+    setFiles(newFileList.files);
+  }
 
   const renderStepContent = () => {
     switch (currentStep) {
@@ -38,7 +60,13 @@ export const MainContent = () => {
           />
         );
       case StepperState.UPLOAD_FILES:
-        return <div>Hello upload-files step</div>;
+        return (
+          <FilesStep
+            previousStep={() => changeStep(StepperState.NON_PHONE_SOURCE, true)}
+            files={files}
+            deleteFile={deleteFile}
+          />
+        );
       case StepperState.LOADING:
         return <div>Hello loading step</div>;
       case StepperState.COMPLETED:

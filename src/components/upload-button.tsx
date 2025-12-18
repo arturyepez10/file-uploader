@@ -1,6 +1,7 @@
 import { useRef, ChangeEvent } from 'react';
 
 interface UploadButtonProps {
+  title?: string;
   expanded?: boolean;
   loadFiles?: (files: FileList | null) => void;
 }
@@ -8,6 +9,7 @@ interface UploadButtonProps {
 export const UploadButton = ({
   expanded = false,
   loadFiles,
+  title = "Or, Upload Files"
 }: UploadButtonProps) => {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -41,7 +43,7 @@ export const UploadButton = ({
         onClick={handleButtonClick}
       >
         <img src="/icons/upload.png" alt="Upload icon" className={`w-4 h-4 ml-2 ${expanded ? "mb-2" : ""}`}/>
-        <span className="text-gray-700">Or, Upload Files</span>
+        <span className="text-gray-700">{title}</span>
       </button>
     </div>
   )
