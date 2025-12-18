@@ -14,7 +14,7 @@ export const FilesStep = ({ files, deleteFile, previousStep, nextStep }: FilesSt
     <div className="flex flex-col justify-between">
       <UploadButton title="Find Files to upload" />
 
-      <div className="pt-8 w-full">
+      <div className="pt-8 w-full overflow-y-scroll max-h-60">
         {files ? (
           Array.from(files).map((file, index) => (
             <div
