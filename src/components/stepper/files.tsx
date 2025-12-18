@@ -12,8 +12,10 @@ export const FilesStep = ({ files, deleteFile, previousStep, nextStep }: FilesSt
 
   return (
     <div className="flex flex-col justify-between">
+      {/* More files */}
       <UploadButton title="Find Files to upload" />
 
+      {/* List of files pre-uploaded */}
       <div className="pt-8 w-full overflow-y-scroll max-h-60">
         {files ? (
           Array.from(files).map((file, index) => (
@@ -39,6 +41,7 @@ export const FilesStep = ({ files, deleteFile, previousStep, nextStep }: FilesSt
         />
       </div>
 
+      {/* Navigation */}
       <div className="pt-8 w-full">
         <button
           type="button"

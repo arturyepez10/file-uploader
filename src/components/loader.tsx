@@ -24,6 +24,7 @@ export const Loader = ({ nextStep }: LoaderProps) => {
     <div className="w-full flex flex-col items-center justify-between space-y-6">
       <img src="/icons/upload-loader.png" alt="Loading..." className="w-35 h-35" />
 
+      {/* Progress bar */}
       <div className="justify-center w-[50%] h-2">
         <div className="h-2 bg-gray-200 rounded-full overflow-hidden">
           <div
@@ -38,6 +39,7 @@ export const Loader = ({ nextStep }: LoaderProps) => {
         </div>
       </div>
 
+      {/* Warning message */}
       <div className="w-full pt-16 text-center">
         <span className="text-(--action-color) font-bold">Do Not Close App While Processing</span>
       </div>

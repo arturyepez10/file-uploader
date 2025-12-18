@@ -10,6 +10,7 @@ export const NonPhoneSourcesStep = ({ previousStep, loadFiles }: NonPhoneSources
 
   return (
     <div className="flex flex-col justify-between">
+      {/* Social media sources */}
       <div className="flex space-x-8 justify-between">
         <IconButton 
           icon="facebook"
@@ -31,6 +32,7 @@ export const NonPhoneSourcesStep = ({ previousStep, loadFiles }: NonPhoneSources
         <UploadButton expanded loadFiles={loadFiles} />
       </div>
       
+      {/* File upload directly */}
       <div className="pt-8 w-full">
         <button
           type="button"

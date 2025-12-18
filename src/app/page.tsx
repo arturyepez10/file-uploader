@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 
-// import { Initial } from "./initial";
 import { Container } from "../components/container";
 import { TitleHeader } from "../components/stepper/title";
 import { StepperState } from "../utils";
@@ -50,6 +49,9 @@ export const MainContent = () => {
     setCurrentStep(StepperState.INITIAL);
   };
 
+  /* 
+    Aux function to render the current step component
+  */
   const renderStepContent = () => {
     switch (currentStep) {
       case StepperState.INITIAL:
@@ -94,17 +96,14 @@ export const MainContent = () => {
   };
 
   return (
-    <>
-      {/* <Initial /> */}
-      <Container>
-        <TitleHeader state="starting" />
+    <Container>
+      <TitleHeader state="starting" />
 
-        {/* Stepper components and transition logic will go here */}
-        <div className="my-2 mx-10">
-          {renderStepContent()}
-        </div>
-      </Container>
-    </>
+      {/* Stepper components and transition logic will go here */}
+      <div className="my-2 mx-10">
+        {renderStepContent()}
+      </div>
+    </Container>
   );
 }
 

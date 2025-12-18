@@ -10,6 +10,7 @@ export const InitialStep = ({ nextStep, loadFiles }: InitialStepProps) => {
 
   return (
     <div className="flex flex-col justify-between">
+      {/* Iphone / Android action buttons */}
       <div className="flex space-x-8 justify-between">
         <IconButton 
           icon="iphone"
@@ -24,6 +25,8 @@ export const InitialStep = ({ nextStep, loadFiles }: InitialStepProps) => {
           onClick={() => { console.log("Android clicked") }}
         />
       </div>
+
+      {/* Alternative sources of information */}
       <div className="pt-8 w-full">
         <button
           type="button"
@@ -35,6 +38,7 @@ export const InitialStep = ({ nextStep, loadFiles }: InitialStepProps) => {
         </button>
       </div>
       
+      {/* File upload directly */}
       <div className="pt-8 w-full">
         <UploadButton loadFiles={loadFiles} />
       </div>

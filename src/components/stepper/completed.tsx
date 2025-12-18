@@ -28,6 +28,7 @@ export const CompletedStep = ({ previousStep, resetFlow }: CompletedStepProps) =
         </button>
       </div>
 
+      {/* Navigation */}
       <div className="w-full">
         <button
           type="button"
